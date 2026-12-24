@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAIFA HURU KIGANJANI</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #131a22;
+      --card-2: #19222d;
+      --text: #eef3f8;
+      --muted: #9fb0c3;
+      --accent: #14b8a6;
+      --accent-2: #0ea5e9;
+      --border: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11,15,20,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { font-weight: 700; font-size: 15px; letter-spacing: 0.3px; }
+    .btn-primary {
+      background: var(--accent);
+      color: #06201d;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    main { max-width: 720px; margin: 0 auto; padding: 16px; }
+    section { display: none; }
+    section.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    h2 { font-size: 16px; margin: 0 0 10px; }
+    p { color: var(--muted); line-height: 1.5; margin: 0 0 12px; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .total-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(20,184,166,0.12);
+      border: 1px solid rgba(20,184,166,0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+    .btn-block {
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      background: var(--accent);
+      color: #06201d;
+    }
+    .order-item {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(14,165,233,0.2);
+      color: #7dd3fc;
+    }
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 20;
+    }
+    nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 10px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    nav button.active { color: var(--accent); }
+    .small { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">TAIFA HURU KIGANJANI</div>
+    <button class="btn-primary" onclick="showTab('order')">Weka oda →</button>
+  </header>
+
+  <main>
+    <!-- 1. HUDUMA -->
+    <section id="tab-services" class="active">
+      <div class="card">
+        <h1>Huduma za Stationery</h1>
+        <p>Bei za printing, photocopy na scanning ni kwa kila ukurasa. Bei ya typing inaweza kupungua kulingana na wingi.</p>
+        <table>
+          <thead>
+            <tr><th>Huduma</th><th>Bei</th><th>Maelezo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PRINTING (B&amp;W)</td><td>Tsh 100</td><td>Kwa kila ukurasa</td></tr>
+            <tr><td>PRINTING (COLOR)</td><td>Tsh 200</td><td>Kwa kila ukurasa</td></tr>
+            <tr><td>PHOTOCOPY (B&amp;W)</td><td>Tsh 100</td><td>Kwa kila ukurasa</td></tr>
+            <tr><td>PHOTOCOPY (COLOR)</td><td>Tsh 200</td><td>Kwa kila ukurasa</td></tr>
+            <tr><td>SCANNING</td><td>Tsh 100</td><td>Kwa kila ukurasa</td></tr>
+            <tr><td>TYPING</td><td>Tsh 1,000</td><td>Kwa kila ukurasa (inapungua kwa wingi)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. WEKA ODA -->
+    <section id="tab-order">
+      <div class="card">
+        <h2>Weka Oda Mpya</h2>
+        <label>Jina lako</label>
+        <input id="custName" type="text" placeholder="Mf. Asha Salim" />
+
+        <label>Namba ya WhatsApp</label>
+        <input id="custPhone" type="tel" placeholder="07XXXXXXXX" />
+
+        <label>Huduma</label>
+        <select id="serviceType" onchange="calcTotal()">
+          <option value="PRINTING (B&W)|100">PRINTING (B&amp;W) — Tsh 100/ukurasa</option>
+          <option value="PRINTING (COLOR)|200">PRINTING (COLOR) — Tsh 200/ukurasa</option>
+          <option value="PHOTOCOPY (B&W)|100">PHOTOCOPY (B&amp;W) — Tsh 100/ukurasa</option>
+          <option value="PHOTOCOPY (COLOR)|200">PHOTOCOPY (COLOR) — Tsh 200/ukurasa</option>
+          <option value="SCANNING|100">SCANNING — Tsh 100/ukurasa</option>
+          <option value="TYPING|1000">TYPING — Tsh 1,000/ukurasa</option>
+        </select>
+
+        <label>Idadi ya kurasa</label>
+        <input id="pages" type="number" min="1" value="1" oninput="calcTotal()" />
+
+        <label>Link ya faili (Google Drive) au maelezo</label>
+        <textarea id="notes" rows="3" placeholder="Mf. Coursework WSE, copy 2, spiral binding..."></textarea>
+
+        <div class="total-box">
+          <span>Makadirio ya jumla</span>
+          <span id="totalPrice">Tsh 100</span>
+        </div>
+
+        <button class="btn-block" onclick="submitOrder()">Tuma Oda Kupitia WhatsApp</button>
+      </div>
+    </section>
+
+    <!-- 3. FUATILIA ODA -->
+    <section id="tab-track">
+      <div class="card">
+        <h2>Fuatilia Oda</h2>
+        <p>Ingiza namba ya oda (mf. <code>THK-101</code>) kuangalia hali yake kwenye kifaa hiki.</p>
+        <input id="trackCode" type="text" placeholder="Mf. THK-101" oninput="renderTrack()" />
+        <div id="trackResult" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- 4. MSIMAMIZI -->
+    <section id="tab-admin">
+      <div class="card">
+        <h2>Mipangilio ya Msimamizi</h2>
+        <label>Namba ya WhatsApp ya Biashara (anza na 255)</label>
+        <input id="waNumber" type="text" placeholder="255776776814" onchange="saveWa()" />
+        <p class="small" style="margin-top:8px;">Imebadilishwa? Hifadhi inakaa kwenye browser yako.</p>
+      </div>
+      <div class="card">
+        <h2>Oda Zilizohifadhiwa</h2>
+        <div id="adminOrders"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="nav-services" class="active" onclick="showTab('services')">Huduma</button>
+    <button id="nav-order" onclick="showTab('order')">Weka oda</button>
+    <button id="nav-track" onclick="showTab('track')">Fuatilia oda</button>
+    <button id="nav-admin" onclick="showTab('admin')">Msimamizi</button>
+  </nav>
+
+  <script>
+    const DEFAULT_WA = "255776776814";
+    const STORAGE_ORDERS = "thk_orders_v1";
+    const STORAGE_WA = "thk_wa_v1";
+
+    function showTab(name) {
+      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      document.getElementById("nav-" + name).classList.add("active");
+      if (name === "admin") renderAdmin();
+      if (name === "track") renderTrack();
+    }
+
+    function calcTotal() {
+      const [, rateStr] = document.getElementById("serviceType").value.split("|");
+      const pages = Math.max(1, parseInt(document.getElementById("pages").value || "1", 10));
+      const total = Number(rateStr) * pages;
+      document.getElementById("totalPrice").textContent = "Tsh " + total.toLocaleString();
+      return total;
+    }
+
+    function getOrders() {
+      return JSON.parse(localStorage.getItem(STORAGE_ORDERS) || "[]");
+    }
+
+    function saveOrders(list) {
+      localStorage.setItem(STORAGE_ORDERS, JSON.stringify(list));
+    }
+
+    function getWa() {
+      return localStorage.getItem(STORAGE_WA) || DEFAULT_WA;
+    }
+
+    function saveWa() {
+      const val = document.getElementById("waNumber").value.replace(/\D/g, "");
+      if (val) localStorage.setItem(STORAGE_WA, val);
+    }
+
+    function submitOrder() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const [service] = document.getElementById("serviceType").value.split("|");
+      const pages = Math.max(1, parseInt(document.getElementById("pages").value || "1", 10));
+      const notes = document.getElementById("notes").value.trim();
+      const total = calcTotal();
+
+      if (!name || !phone) {
+        alert("Tafadhali weka jina na namba ya WhatsApp.");
+        return;
+      }
+
+      const orders = getOrders();
+      const code = "THK-" + (101 + orders.length);
+      const order = { code, name, phone, service, pages, total, notes, status: "Pending" };
+      orders.unshift(order);
+      saveOrders(orders);
+
+      const msg =
+        `Oda Mpya: ${code}\n` +
+        `Jina: ${name}\n` +
+        `Simu: ${phone}\n` +
+        `Huduma: ${service}\n` +
+        `Kurasa: ${pages}\n` +
+        `Makadirio: Tsh ${total.toLocaleString()}\n` +
+        `Maelezo/Link: ${notes || "-"}`;
+
+      const url = `https://wa.me/${getWa()}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+      document.getElementById("trackCode").value = code;
+      showTab("track");
+    }
+
+    function renderTrack() {
+      const q = document.getElementById("trackCode").value.trim().toUpperCase();
+      const orders = getOrders();
+      const box = document.getElementById("trackResult");
+      if (!q) {
+        box.innerHTML = `<p class="small">Oda za karibuni: ${orders.slice(0, 3).map(o => o.code).join(", ") || "Hakuna bado"}.</p>`;
+        return;
+      }
+      const found = orders.find(o => o.code.toUpperCase() === q);
+      if (!found) {
+        box.innerHTML = `<p class="small">Haijapatikana kwenye kifaa hiki.</p>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="order-item">
+          <div><strong>${found.code}</strong> — <span class="badge">${found.status}</span></div>
+          <div class="small" style="margin-top:6px;">${found.name} • ${found.service} • Kurasa ${found.pages} • Tsh ${found.total.toLocaleString()}</div>
+        </div>`;
+    }
+
+    function setStatus(code, status) {
+      const orders = getOrders().map(o => o.code === code ? { ...o, status } : o);
+      saveOrders(orders);
+      renderAdmin();
+    }
+
+    function renderAdmin() {
+      document.getElementById("waNumber").value = getWa();
+      const orders = getOrders();
+      const box = document.getElementById("adminOrders");
+      if (!orders.length) {
+        box.innerHTML = `<p class="small">Hakuna oda bado.</p>`;
+        return;
+      }
+      box.innerHTML = orders.map(o => `
+        <div class="order-item">
+          <div><strong>${o.code}</strong> • ${o.name} (${o.phone}) <span class="badge">${o.status}</span></div>
+          <div class="small" style="margin:6px 0;">${o.service} • Kurasa ${o.pages} • Tsh ${o.total.toLocaleString()}</div>
+          <select onchange="setStatus('${o.code}', this.value)">
+            <option ${o.status === "Pending" ? "selected" : ""}>Pending</option>
+            <option ${o.status === "In Printing" ? "selected" : ""}>In Printing</option>
+            <option ${o.status === "Ready" ? "selected" : ""}>Ready</option>
+            <option ${o.status === "Collected" ? "selected" : ""}>Collected</option>
+          </select>
+        </div>`).join("");
+    }
+
+    calcTotal();
+    renderTrack();
+  </script>
+</body>
+</html>
