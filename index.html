@@ -450,6 +450,15 @@ function renderPriceList() {
              style="width:56px; padding:4px; border-radius:6px; border:1px solid #475569;">
     </div>
   `).join("");
+    if (!box.dataset.bound) {
+    const onSupplyChange = () => {
+      if (typeof updateLiveTotal === "function") updateLiveTotal();
+    };
+    box.addEventListener("change", onSupplyChange);
+    box.addEventListener("input", onSupplyChange);
+    box.dataset.bound = "1";
+  }
+  if (typeof updateLiveTotal === "function") updateLiveTotal();
 }
 
 function agizaOrodhaWhatsApp() {
