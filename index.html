@@ -282,7 +282,21 @@
       const val = document.getElementById("waNumber").value.replace(/\D/g, "");
       if (val) localStorage.setItem(STORAGE_WA, val);
     }
+function formatOrderSupplies(order) {
+  if (!Array.isArray(order.supplies) || order.supplies.length === 0) {
+    return "";
+  }
+  const safeItems = order.supplies
+    .map(item => String(item).replace(/[<>&"]/g, c => ({
+      "<": "&lt;",
+      ">": "&gt;",
+      "&": "&amp;",
+      '"': "&quot;"
+    }[c])))
+    .join(" · ");
 
+  return `<div class="small" style="margin-top:4px; opacity:0.9;">Vifaa: ${safeItems}</div>`;
+    }
     function submitOrder() {
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
@@ -351,7 +365,8 @@ const grandTotal = total + supplies.jumla;
       box.innerHTML = `
         <div class="order-item">
           <div><strong>${found.code}</strong> — <span class="badge">${found.status}</span></div>
-          <div class="small" style="margin-top:6px;">${found.name} • ${found.service} • Kurasa ${found.pages} • Tsh ${found.total.toLocaleString()}</div>
+          <div class="small" style="margin-top:6px;">${found.name} • ${found.service} • Kurasa ${found.pages} • Tsh ${found.total.toLocaleString()}</div}
+        ${formatOrderSupplies(found)}
         </div>`;
     }
 
@@ -373,6 +388,7 @@ const grandTotal = total + supplies.jumla;
         <div class="order-item">
           <div><strong>${o.code}</strong> • ${o.name} (${o.phone}) <span class="badge">${o.status}</span></div>
           <div class="small" style="margin:6px 0;">${o.service} • Kurasa ${o.pages} • Tsh ${o.total.toLocaleString()}</div>
+          ${formatOrderSupplies(o)}
           <select onchange="setStatus('${o.code}', this.value)">
             <option ${o.status === "Pending" ? "selected" : ""}>Pending</option>
             <option ${o.status === "In Printing" ? "selected" : ""}>In Printing</option>
