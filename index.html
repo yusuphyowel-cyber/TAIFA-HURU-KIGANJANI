@@ -290,6 +290,10 @@
       const pages = Math.max(1, parseInt(document.getElementById("pages").value || "1", 10));
       const notes = document.getElementById("notes").value.trim();
       const total = calcTotal();
+      const supplies = typeof getSelectedSupplies === "function"
+  ? getSelectedSupplies()
+  : { count: 0, mistari: [], jumla: 0 };
+const grandTotal = total + supplies.jumla;
 
       if (!name || !phone) {
         alert("Tafadhali weka jina na namba ya WhatsApp.");
@@ -298,9 +302,26 @@
 
       const orders = getOrders();
       const code = "THK-" + (101 + orders.length);
-      const order = { code, name, phone, service, pages, total, notes, status: "Pending" };
+            const supplies = typeof getSelectedSupplies === "function"
+        ? getSelectedSupplies()
+        : { count: 0, mistari: [], jumla: 0 };
+      const grandTotal = total + supplies.jumla;
+
+      const order = {
+        code,
+        name,
+        phone,
+        service,
+        pages,
+        total: grandTotal,
+        supplies: supplies.mistari
+      };
       orders.unshift(order);
       saveOrders(orders);
+
+      const suppliesText = supplies.count > 0
+        ? `Vifaa:\n${supplies.mistari.join("\n")}\nJumla ya Vifaa: Tsh ${supplies.jumla.toLocaleString()}\n`
+        : "";
 
       const msg =
         `Oda Mpya: ${code}\n` +
@@ -308,7 +329,8 @@
         `Simu: ${phone}\n` +
         `Huduma: ${service}\n` +
         `Kurasa: ${pages}\n` +
-        `Makadirio: Tsh ${total.toLocaleString()}\n` +
+        suppliesText +
+        `Makadirio: Tsh ${grandTotal.toLocaleString()}\n` +
         `Maelezo/Link: ${notes || "-"}`;
 
       const url = `https://wa.me/${getWa()}?text=${encodeURIComponent(msg)}`;
