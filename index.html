@@ -191,19 +191,7 @@
       <div class="card">
         <h2>Weka Oda Mpya</h2>
         <label>Jina lako</label>
-        <input id="custName" type="text" placeholder="Mf. Asha Salim" />
-<section id="tab-supplies" class="card" style="margin-top: 16px;">
-  <h2>Orodha ya Vifaa na Bei</h2>
-  <div id="priceListBox"></div>
-
-  <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
-    <input type="text" id="listCustName" placeholder="Jina lako (hiari)" style="flex: 1; min-width: 160px; padding: 8px;">
-    <button type="button" onclick="agizaOrodhaWhatsApp()"
-            style="padding: 9px 14px; border: none; border-radius: 8px; background: #22c55e; color: #052e16; font-weight: bold; cursor: pointer;">
-      Agiza Vifaa Vilivyochaguliwa (WhatsApp)
-    </button>
-  </div>
-</section>
+        <input id="custName" type="text" placeholder="Mf. yusuph mdogo" />
         <label>Namba ya WhatsApp</label>
         <input id="custPhone" type="tel" placeholder="07XXXXXXXX" />
 
@@ -218,7 +206,7 @@
         </select>
 
         <label>Idadi ya kurasa</label>
-        <input id="pages" type="number" min="1" value="1" oninput="calcTotal()" />
+        <input id="pages" type="number" min="0" value="1" oninput="calcTotal()" />
 
         <label>Link ya faili (Google Drive) au maelezo</label>
         <textarea id="notes" rows="3" placeholder="Mf. Coursework WSE, copy 2, spiral binding..."></textarea>
@@ -226,6 +214,10 @@
         <div class="total-box">
           <span>Makadirio ya jumla</span>
           <span id="totalPrice">Tsh 100</span>
+        </div>
+        <div style="margin-top: 12px;">
+  <label>Vifaa vya ziada (hiari)</label>
+  <div id="priceListBox"></div>
         </div>
 
         <button class="btn-block" onclick="submitOrder()">Tuma Oda Kupitia WhatsApp</button>
