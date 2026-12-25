@@ -180,7 +180,18 @@
         <h2>Weka Oda Mpya</h2>
         <label>Jina lako</label>
         <input id="custName" type="text" placeholder="Mf. Asha Salim" />
+<section id="tab-supplies" class="card" style="margin-top: 16px;">
+  <h2>Orodha ya Vifaa na Bei</h2>
+  <div id="priceListBox"></div>
 
+  <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
+    <input type="text" id="listCustName" placeholder="Jina lako (hiari)" style="flex: 1; min-width: 160px; padding: 8px;">
+    <button type="button" onclick="agizaOrodhaWhatsApp()"
+            style="padding: 9px 14px; border: none; border-radius: 8px; background: #22c55e; color: #052e16; font-weight: bold; cursor: pointer;">
+      Agiza Vifaa Vilivyochaguliwa (WhatsApp)
+    </button>
+  </div>
+</section>
         <label>Namba ya WhatsApp</label>
         <input id="custPhone" type="tel" placeholder="07XXXXXXXX" />
 
@@ -359,7 +370,79 @@
             <option ${o.status === "Collected" ? "selected" : ""}>Collected</option>
           </select>
         </div>`).join("");
-    }
+    }const VIFAA_WA_NUMBER = "255776776814";
+
+const PRICE_LIST = [
+  { id: "COUNTER-SMALL", jina: "Counter book ndogo", bei: 1500 },
+  { id: "DAFTARI-SMALL", jina: "Daftari ndogo", bei: 1000 },
+  { id: "NOTEBOOK", jina: "Notebook", bei: 1000 },
+  { id: "A7-BOOK", jina: "Kidaftari cha A7", bei: 800 },
+  { id: "PEN-BB", jina: "Kalamu (Blue / Black)", bei: 200, rangi: ["Blue", "Black"] },
+  { id: "PENCIL-HB", jina: "Pencil HB", bei: 300 },
+  { id: "UFUTIO", jina: "Ufutio", bei: 200 },
+  { id: "KICHONGEO", jina: "Kichongeo", bei: 200 },
+  { id: "SPRING-FILE", jina: "Spring files", bei: 2000 },
+  { id: "MATH-SET", jina: "Mathematical set", bei: 2000 },
+  { id: "GIFT-BOX", jina: "Gift box", bei: 2000 },
+  { id: "STICK-NOTES", jina: "Stick notes", bei: 1000 },
+  { id: "GRAPH-PAPER", jina: "Graph paper", bei: 200 }
+];
+
+function renderPriceList() {
+  const box = document.getElementById("priceListBox");
+  if (!box) return;
+
+  box.innerHTML = PRICE_LIST.map(item => `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid #1e293b; flex-wrap:wrap;">
+      <label style="display:flex; align-items:center; gap:8px; cursor:pointer; flex:1; min-width:170px;">
+        <input type="checkbox" class="vifaa-chk" data-id="${item.id}">
+        ${item.picha ? `<img src="${item.picha}" alt="${item.jina}" loading="lazy" style="width:36px; height:36px; object-fit:cover; border-radius:6px;">` : ""}
+        <span>${item.jina}</span>
+      </label>
+      ${item.rangi ? `
+        <select id="rangi-${item.id}" style="padding:4px 6px; border-radius:6px; border:1px solid #475569;">
+          ${item.rangi.map(r => `<option value="${r}">${r}</option>`).join("")}
+        </select>
+      ` : ""}
+      <strong style="white-space:nowrap; color:#38bdf8;">Tsh ${item.bei.toLocaleString()}</strong>
+      <input type="number" id="list-qty-${item.id}" min="1" value="1"
+             style="width:56px; padding:4px; border-radius:6px; border:1px solid #475569;">
+    </div>
+  `).join("");
+}
+
+function agizaOrodhaWhatsApp() {
+  const checked = [...document.querySelectorAll(".vifaa-chk:checked")];
+  if (checked.length === 0) {
+    alert("Tiki angalau kifaa kimoja kwenye orodha.");
+    return;
+  }
+
+  const jinaMteja = document.getElementById("listCustName")?.value.trim() || "Mteja";
+  const odaCode = "THK-" + Math.floor(100 + Math.random() * 900);
+  let jumla = 0;
+
+  const mistari = checked.map(chk => {
+    const item = PRICE_LIST.find(v => v.id === chk.dataset.id);
+    const qty = Math.max(1, parseInt(document.getElementById(`list-qty-${item.id}`)?.value || "1", 10));
+    const rangi = item.rangi ? ` (${document.getElementById(`rangi-${item.id}`)?.value})` : "";
+    const sub = item.bei * qty;
+    jumla += sub;
+    return `- ${item.jina}${rangi} x${qty} = Tsh ${sub.toLocaleString()}`;
+  });
+
+  const ujumbe = [
+    `Oda Mpya: ${odaCode}`,
+    `Jina: ${jinaMteja}`,
+    `Vifaa:`,
+    ...mistari,
+    `Jumla ya Makadirio: Tsh ${jumla.toLocaleString()}`
+  ].join("\n");
+
+  window.location.href = `https://wa.me/${VIFAA_WA_NUMBER}?text=${encodeURIComponent(ujumbe)}`;
+}
+
+renderPriceList();
 
     calcTotal();
     renderTrack();
