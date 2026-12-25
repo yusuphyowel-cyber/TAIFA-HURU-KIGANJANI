@@ -261,17 +261,20 @@
     function calcTotal() {
   const serviceEl =
     document.getElementById("service") ||
-    document.getElementById("hudumaSelect");
+    document.getElementById("hudumaSelect") ||
+    document.querySelector('select[id*="huduma" i], select[id*="service" i]') ||
+    document.querySelector("section#tab-order select, #order select, select");
+
   const pagesEl =
     document.getElementById("pages") ||
-    document.getElementById("kurasaInput");
+    document.getElementById("kurasaInput") ||
+    document.querySelector('input[type="number"][id*="page" i], input[type="number"][id*="kurasa" i]');
 
   const rawPages = pagesEl ? parseInt(pagesEl.value, 10) : 0;
   const pages = Number.isNaN(rawPages) || rawPages <= 0 ? 0 : rawPages;
 
-  const rateSource = serviceEl
-    ? (serviceEl.value || serviceEl.options?.[serviceEl.selectedIndex]?.text || "")
-    : "";
+  const optText = serviceEl?.options?.[serviceEl.selectedIndex]?.text || "";
+  const rateSource = `${serviceEl?.value || ""} ${optText}`;
   const rateMatch = rateSource.match(/(\d[\d,]*)/);
   const rate = rateMatch ? Number(rateMatch[1].replace(/,/g, "")) : 0;
 
@@ -282,6 +285,7 @@
   }
   return serviceTotal;
     }
+    
 function updateLiveTotal() {
   const serviceTotal = typeof calcTotal === "function" ? Number(calcTotal()) || 0 : 0;
   const supplies = typeof getSelectedSupplies === "function"
