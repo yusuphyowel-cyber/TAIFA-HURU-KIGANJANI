@@ -265,7 +265,18 @@
       document.getElementById("totalPrice").textContent = "Tsh " + total.toLocaleString();
       return total;
     }
+function updateLiveTotal() {
+  const serviceTotal = typeof calcTotal === "function" ? Number(calcTotal()) || 0 : 0;
+  const supplies = typeof getSelectedSupplies === "function"
+    ? getSelectedSupplies()
+    : { count: 0, mistari: [], jumla: 0 };
 
+  const grandTotal = serviceTotal + (Number(supplies.jumla) || 0);
+  const totalEl = document.getElementById("totalPrice");
+  if (totalEl) {
+    totalEl.textContent = `Tsh ${grandTotal.toLocaleString()}`;
+  }
+    }
     function getOrders() {
       return JSON.parse(localStorage.getItem(STORAGE_ORDERS) || "[]");
     }
