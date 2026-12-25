@@ -302,10 +302,6 @@ const grandTotal = total + supplies.jumla;
 
       const orders = getOrders();
       const code = "THK-" + (101 + orders.length);
-            const supplies = typeof getSelectedSupplies === "function"
-        ? getSelectedSupplies()
-        : { count: 0, mistari: [], jumla: 0 };
-      const grandTotal = total + supplies.jumla;
 
       const order = {
         code,
