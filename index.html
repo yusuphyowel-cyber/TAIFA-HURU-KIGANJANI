@@ -400,7 +400,21 @@ const PRICE_LIST = [
   { id: "STICK-NOTES", jina: "Stick notes", bei: 1000 },
   { id: "GRAPH-PAPER", jina: "Graph paper", bei: 200 }
 ];
+function getSelectedSupplies() {
+  const checked = [...document.querySelectorAll(".vifaa-chk:checked")];
+  let jumla = 0;
 
+  const mistari = checked.map(chk => {
+    const item = PRICE_LIST.find(v => v.id === chk.dataset.id);
+    const qty = Math.max(1, parseInt(document.getElementById(`list-qty-${item.id}`)?.value || "1", 10));
+    const rangi = item.rangi ? ` (${document.getElementById(`rangi-${item.id}`)?.value})` : "";
+    const sub = item.bei * qty;
+    jumla += sub;
+    return `- ${item.jina}${rangi} x${qty} = Tsh ${sub.toLocaleString()}`;
+  });
+
+  return { count: checked.length, mistari, jumla };
+    }
 function renderPriceList() {
   const box = document.getElementById("priceListBox");
   if (!box) return;
