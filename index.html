@@ -259,11 +259,28 @@
     }
 
     function calcTotal() {
-      const [, rateStr] = document.getElementById("serviceType").value.split("|");
-      const pages = Math.max(1, parseInt(document.getElementById("pages").value || "1", 10));
-      const total = Number(rateStr) * pages;
-      document.getElementById("totalPrice").textContent = "Tsh " + total.toLocaleString();
-      return total;
+  const serviceEl =
+    document.getElementById("service") ||
+    document.getElementById("hudumaSelect");
+  const pagesEl =
+    document.getElementById("pages") ||
+    document.getElementById("kurasaInput");
+
+  const rawPages = pagesEl ? parseInt(pagesEl.value, 10) : 0;
+  const pages = Number.isNaN(rawPages) || rawPages <= 0 ? 0 : rawPages;
+
+  const rateSource = serviceEl
+    ? (serviceEl.value || serviceEl.options?.[serviceEl.selectedIndex]?.text || "")
+    : "";
+  const rateMatch = rateSource.match(/(\d[\d,]*)/);
+  const rate = rateMatch ? Number(rateMatch[1].replace(/,/g, "")) : 0;
+
+  const serviceTotal = pages * rate;
+  const totalEl = document.getElementById("totalPrice");
+  if (totalEl) {
+    totalEl.textContent = `Tsh ${serviceTotal.toLocaleString()}`;
+  }
+  return serviceTotal;
     }
 function updateLiveTotal() {
   const serviceTotal = typeof calcTotal === "function" ? Number(calcTotal()) || 0 : 0;
